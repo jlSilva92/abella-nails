@@ -1,5 +1,6 @@
-import { Inter } from "next/font/google";
+import "./globals.css";
 
+// ── Metadata (SEO, Open Graph, PWA) ──────────────────────────────────────────
 export const metadata = {
   title: "Ale Abella Nails — Price Calculator",
   description:
@@ -7,18 +8,10 @@ export const metadata = {
   keywords: "nail studio, nail prices, manicure, nail extensions, price calculator",
   authors: [{ name: "Ale Abella Nails" }],
   manifest: "/manifest.json",
-  themeColor: "#2a1f16",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Abella Nails",
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-    viewportFit: "cover",
   },
   icons: {
     apple: [
@@ -37,11 +30,20 @@ export const metadata = {
   },
 };
 
+// ── Viewport export (required to be separate in Next.js 14+) ─────────────────
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#2a1f16",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {/* PWA iOS-specific meta tags */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Abella Nails" />
@@ -49,7 +51,6 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
         <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
         <link rel="apple-touch-startup-image" href="/icons/icon-512x512.png" />
-        {/* Splash screens for various iPhone sizes */}
         <meta name="msapplication-TileImage" content="/icons/icon-144x144.png" />
         <meta name="msapplication-TileColor" content="#2a1f16" />
       </head>

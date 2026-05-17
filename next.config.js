@@ -27,11 +27,6 @@ const withPWA = require("next-pwa")({
       options: { cacheName: "static-resources" },
     },
     {
-      urlPattern: /\/_next\/image\?url=.+/i,
-      handler: "StaleWhileRevalidate",
-      options: { cacheName: "next-image" },
-    },
-    {
       urlPattern: /.*/i,
       handler: "NetworkFirst",
       options: {

@@ -178,4 +178,3 @@ npm run dev
 ## 📞 Support
 
 App built by Claude (Anthropic) for Ale Abella Nails.
-"# abella-nails" 
